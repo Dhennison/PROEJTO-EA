@@ -1,3 +1,75 @@
+RETOMADA ATUALIZADA — 01/12/2026 — ESTADO ATUAL; LEIA ANTES DO HISTORICO
+Branch: entrega-modelod-v2-10-20261030
+
+CARTEIRA RESERVADA DE QUATRO NIVEIS: 14/14 HORARIOS RESOLVIDOS, ZERO PENDENCIAS.
+Fonte atual: entregas/fechamento_14_horarios_20261201/.
+Resultado bruto fechado: +27.965 pontos, 1.109 operacoes, DD diario continuo
+7.705 pontos; janeiro/2024 a outubro/2026, 34 meses, media 822,5 pontos/mes.
+2024: +12.205 / 413 operacoes. 2025: +12.610 / 396 operacoes.
+2026 (janeiro a outubro): +3.150 / 300 operacoes.
+DD por fechamentos diarios em ordem cronologica, partindo de zero, SEM reinicio
+mensal/anual. DDs anuais apresentados separadamente: 7.705 / 3.910 / 7.535.
+Nao somar DDs individuais. Resultados antes de custos, fila, latencia e slippage.
+
+CONFIGURACAO PRESERVADA (um contrato por nivel, niveis independentes):
+S23,6 BUY LIMIT stop200/alvo500 SEM espera.
+S38,2 BUY LIMIT stop200/alvo1000 COM cinco minutos corridos da abertura efetiva.
+S61,8 BUY LIMIT stop100/alvoS50 original COM a mesma espera.
+R61,8 SELL LIMIT stop375/alvo1000 SEM espera.
+Primeiro negocio efetivo +300.000ms determina a liberacao. Toque anterior OU
+no instante da liberacao consome a oportunidade; sem reentrada nem reteste.
+Simultaneidade permitida; nenhum novo stop financeiro conjunto foi criado.
+
+RESULTADOS POR NIVEL (total / DD diario proprio / operacoes):
+S23,6: +12.915 / 4.915 / 386; S38,2: +6.330 / 4.600 / 260;
+S61,8: +2.995 / 1.095 / 208; R61,8: +5.725 / 4.865 / 255.
+Somente as tres compras: +22.240, DD4.855, 854 operacoes.
+
+AUDITORIA DOS 14 HORARIOS
+Arquivo recebido: 14.pendencias.xlsx, asset817924543 da release
+https://github.com/Dhennison/PROEJTO-EA/releases/tag/dados-replay-2025-20261116
+Original integral preservado em originais/14.pendencias.xlsx na pasta atual.
+SHA256:746fa46792749d2fe3f7c31f6cf56ec11292a582f50d1f7ffc966d774448e69f.
+14 abas, 20 blocos, 1.706.427 registros; 28 minutos solicitados e 60 minutos
+completos conferidos estritamente por OHLC E soma de quantidade contra o M1.
+A aba 02-04-25 E DE 02/04/2026: usuario confirmou explicitamente em01/12/2026;
+precos e quantidades tambem conferidos. Nome original nao foi modificado.
+12 oportunidades consumidas durante a espera: nove stops S38 evitados, dois
+stops S61 evitados e um alvo S61 de205 nao operado. Duas operacoes mantidas:
+20/02/2024 S61: -100, primeiro toque432ms depois da liberacao;
+24/06/2026 S38: -200, primeiro toque13,635s depois da liberacao.
+Nenhuma alteracao nos pontos individuais de saida previamente calculados.
+DECISAO_14_HORARIOS.csv contem horarios, contratos e linhas da planilha;
+AUDITORIA_MINUTOS.csv e VERIFICACAO.json documentam correspondencias e testes.
+PDF, XLSX, resultados diarios/mensais/anuais e frequencias estao na pasta atual.
+
+RESTAURACAO E PRIORIDADE DAS FONTES
+Cache_Fechamento_14_Horarios_20261201.zip contem blocos de negocios e cache
+financeiro fechado, com inventario SHA256. HORARIOS_CONFIRMADOS_PATCH.json
+permite incorporar os 14 horarios aos caches antigos sem repetir coleta.
+Os caches do backup24/11 sao historicos: podem ainda mostrar14pendencias.
+Usar primeiro os CSVs/configuracao/cache atuais ou aplicar o patch exato.
+Estudos anteriores continuam intactos; RECONCILIACAO_ESTUDOS_ANTERIORES.csv
+registra separadamente o efeito dos mesmos horarios em outros11cenarios.
+No teste antigo dos cinco niveis originais COM espera restam15duvidas de
+horario; as16duvidas antigas de saida R23/R50 tambem pertencem a outros estudos.
+NENHUMA delas e pendencia desta carteira de quatro niveis.
+
+PRESERVACAO E PROXIMO PASSO
+Modelo D original preservado: +3.950, DD14.805, 1.485 operacoes; separado desta
+variante. Meses fechados e resultados anteriores nao foram sobrescritos.
+50/250 permanece em stand-by; nao reabrir controle adicional dispensado de
+10/07/2026 09:55–09:58. Sem autorizacao para comprar historico.
+Metodologia historica: M1 + Replay pontual; agosto–outubro/2026 possuem base
+Cedro de meses completos historicamente recebida. Nao apresentar34meses como
+integralmente auditados tick a tick. Estes14casos sao uma conferencia pontual
+da existencia de ordem pelo horario, com saidas previamente fechadas.
+Aguardar orientacao do usuario para novos testes; nao iniciar nova otimizacao,
+expansao ou comparacao Work. Nao solicitar novamente os14casos resolvidos.
+Mensagem pronta: entregas/v2_10/MENSAGEM_PARA_NOVO_CHAT.txt.
+
+================ HISTORICO PRESERVADO (PODE CONTER PENDENCIAS JA RESOLVIDAS) ================
+
 RETOMADA ATUALIZADA — 24/11/2026 — LEIA ESTE BLOCO PRIMEIRO
 Repositorio: https://github.com/Dhennison/PROEJTO-EA
 BRANCH DE TRABALHO: entrega-modelod-v2-10-20261030

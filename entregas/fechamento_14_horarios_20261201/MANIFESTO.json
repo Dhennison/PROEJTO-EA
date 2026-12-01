@@ -1,0 +1,235 @@
+{
+  "input": {
+    "asset_id": 817924543,
+    "name": "14.pendencias.xlsx",
+    "release_url": "https://github.com/Dhennison/PROEJTO-EA/releases/tag/dados-replay-2025-20261116",
+    "download_url": "https://github.com/Dhennison/PROEJTO-EA/releases/download/dados-replay-2025-20261116/14.pendencias.xlsx",
+    "bytes": 49141481,
+    "sha256": "746fa46792749d2fe3f7c31f6cf56ec11292a582f50d1f7ffc966d774448e69f",
+    "release_digest": "sha256:746fa46792749d2fe3f7c31f6cf56ec11292a582f50d1f7ffc966d774448e69f",
+    "repository_copy": "entregas/fechamento_14_horarios_20261201/originais/14.pendencias.xlsx"
+  },
+  "user_confirmation": "A aba 02-04-25 corresponde a 02/04/2026; nome da aba ficou com 25.",
+  "configuration": "CONFIGURACAO_4_NIVEIS_FECHADA.json",
+  "portfolio_summary": {
+    "scenario": "CARTEIRA_4",
+    "operations": 1109,
+    "points": 27965.0,
+    "DD_daily_continuous": 7705.0,
+    "pending": 0,
+    "monthly_average": 822.5,
+    "year2024": 12205.0,
+    "year2025": 12610.0,
+    "year2026": 3150.0
+  },
+  "three_buys_summary": {
+    "scenario": "TRES_COMPRAS",
+    "operations": 854,
+    "points": 22240.0,
+    "DD_daily_continuous": 4855.0,
+    "pending": 0,
+    "monthly_average": 654.1176470588235,
+    "year2024": 9890.0,
+    "year2025": 10905.0,
+    "year2026": 1445.0
+  },
+  "source_verification": {
+    "input_SHA256_verified": true,
+    "sheets": 14,
+    "blocks": 20,
+    "trade_records": 1706427,
+    "full_minutes_OHLC_quantity_strict_match": 60,
+    "requested_minutes_verified": 28,
+    "user_confirmed_sheet_year_correction": "02-04-25 -> 2026-04-02",
+    "clock_cases_resolved": 14,
+    "retained": 2,
+    "consumed": 12,
+    "independent_clock_decisions_match": true,
+    "original_per_trade_points_unchanged": true,
+    "portfolio_operations": 1109,
+    "portfolio_points": 27965,
+    "portfolio_DD": 7705,
+    "portfolio_pending": 0,
+    "individual_and_joint_curves_scalar_checked": 6,
+    "original_Model_D_unchanged": true
+  },
+  "raw_cache_members": [
+    {
+      "archive_path": "work/fechamento_14_horarios_20261201/blocos.pickle",
+      "bytes": 54608546,
+      "sha256": "4024ffab0278f9f9f1ba64ca65c01d4efe3b52067e7647cd254f8c1146008906"
+    },
+    {
+      "archive_path": "work/fechamento_14_horarios_20261201/fechado.pickle",
+      "bytes": 815863,
+      "sha256": "3bbdb8ce73f752843bf952d1c481f523b9b194c6363c99b5889cec5fc2124207"
+    }
+  ],
+  "original_model_and_previous_results_unchanged": true,
+  "zero_pending_for_current_portfolio": true,
+  "prior_14_clock_cases_replaced_by_confirmed_decisions": true,
+  "no_retest_entry_allowed": true,
+  "research_only": true,
+  "sources": [
+    {
+      "path": "entregas/combinacao_4_niveis_r61_venda_20261122/BASE_POTENCIAL_1121_OPERACOES.csv",
+      "sha256": "e34b39fcd00e063ab30176f174812c884a290ee13923e08d9db7f53c98a4ccbd"
+    },
+    {
+      "path": "entregas/combinacao_4_niveis_r61_venda_20261122/RESUMO_EXTREMOS.csv",
+      "sha256": "4184da81076ee7398f12ff12378fee0b1dc3f9cdc9ab3d5093665d50dbfa2920"
+    },
+    {
+      "path": "entregas/modelod_espera_5min_20261122/DIAGNOSTICO_1485_ENTRADAS.csv",
+      "sha256": "e123ce53c2495f20ca4c9893029783ac880d0a66cb1ea33859a9c2e78fe2f1d1"
+    }
+  ],
+  "baseline_commit": "bfbc935b00d95e11c1afa57e7c2377ca40dc2afa",
+  "files": [
+    {
+      "path": "ANOTACOES_NAO_NEGOCIOS.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "ANUAL_FECHADO.csv",
+      "bytes": 855,
+      "sha256": "aaf4feb74305c26d15bbfa679ea81f6b13f3e9fc62ae66b1f44869ed2a04f9b8"
+    },
+    {
+      "path": "ARQUIVO_RECEBIDO.json",
+      "bytes": 575,
+      "sha256": "b5a2a6604f9b7967eb22d46b6bed43fd40cf2328a8575a66859b360460c2f5f1"
+    },
+    {
+      "path": "AUDITORIA_MINUTOS.csv",
+      "bytes": 12435,
+      "sha256": "ab40ce2189738f71e3d755562812d8a37aa3d85e61d764f67cac8eb377e7ad19"
+    },
+    {
+      "path": "COMPARACAO_COM_LIMITES_ANTERIORES.csv",
+      "bytes": 230,
+      "sha256": "c0b3beee740381b52c9f3f33edcc0695c3fe8998fad67ff13d67a6f95d7271c3"
+    },
+    {
+      "path": "CONFIGURACAO_4_NIVEIS_FECHADA.json",
+      "bytes": 1038,
+      "sha256": "7d258d593c21aaa378d2d252390adaa52453f07e5792485b67238ab709fd9b5d"
+    },
+    {
+      "path": "CUSTOS_HIPOTETICOS.csv",
+      "bytes": 397,
+      "sha256": "20bb25efdb38ec55bc79798bf031a72c2c807b6cdc23f4975ee60853dc59c1ec"
+    },
+    {
+      "path": "Cache_Fechamento_14_Horarios_20261201.zip",
+      "bytes": 6469669,
+      "sha256": "5d3096dceaca2d9bc0e6814c7d4d2a298c2ada4890a74e7a987fabaa7a422b26"
+    },
+    {
+      "path": "Carteira_4_Niveis_Fechada_20261201.pdf",
+      "bytes": 7845,
+      "sha256": "4668b2bcec0c2aa674d07188828869949b0fae06698ba83e741db3a595730948"
+    },
+    {
+      "path": "Carteira_4_Niveis_Fechada_20261201.xlsx",
+      "bytes": 214291,
+      "sha256": "3ac9eeafbd3e7865ba541652f8215c30b068fa6808ae74744d0765f78e18e3f4"
+    },
+    {
+      "path": "DECISAO_14_HORARIOS.csv",
+      "bytes": 2905,
+      "sha256": "06dec2b8a96dd231ee41c74c3bd584f30da2d8511be4f2cc09daeee2a0ca6481"
+    },
+    {
+      "path": "DIARIO_FECHADO.csv",
+      "bytes": 216484,
+      "sha256": "16378c92d0defaf74fa51fa6d972da6f6fb098ed3c337f7aebac8e4b20c8b308"
+    },
+    {
+      "path": "FREQUENCIAS_FECHADAS.csv",
+      "bytes": 856,
+      "sha256": "4afb363aede35a390f6f1a44f4356ce7aec9395a56039b5af17f52700d1e311b"
+    },
+    {
+      "path": "HORARIOS_CONFIRMADOS_PATCH.json",
+      "bytes": 5775,
+      "sha256": "1d3d20104d1f9adf2a83ccd90f4a741e822db6f4258398dd6b794292bc4dc9e2"
+    },
+    {
+      "path": "INVENTARIO_BLOCOS.csv",
+      "bytes": 1414,
+      "sha256": "73dab697d474aeba63095efbf4ab0a9336764ebcc299dae5ce1534d83e317441"
+    },
+    {
+      "path": "LEIA_PRIMEIRO.txt",
+      "bytes": 4829,
+      "sha256": "9e6058eba890ab0e14df37ef2859bc6604efe005a78e415430f94420f2568610"
+    },
+    {
+      "path": "MENSAL_FECHADO.csv",
+      "bytes": 7348,
+      "sha256": "3fd86d91001a6396476cda51d6349adf9ce0fa60d12da75536dda1e99c5e5a8f"
+    },
+    {
+      "path": "MINUTOS_NAO_VALIDADOS.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "OPERACOES_RETIDAS_1109.csv",
+      "bytes": 113769,
+      "sha256": "f0a1e2379f9e4b953f914d887be046be0b0dc1279b5eeda91e70b97e9463e87e"
+    },
+    {
+      "path": "OPORTUNIDADES_CONSUMIDAS_12.csv",
+      "bytes": 2577,
+      "sha256": "d213f60891e541fd5ebc9bc73aa0992919a7ce7c4e2657b8199b413f9f9ee7b2"
+    },
+    {
+      "path": "RECONCILIACAO_ESTUDOS_ANTERIORES.csv",
+      "bytes": 1205,
+      "sha256": "b140153b58203c83e1aac2e5766fed59c29dd7bc5925bb7b454efaca9210225f"
+    },
+    {
+      "path": "RESULTADOS_FECHADOS.csv",
+      "bytes": 520,
+      "sha256": "348952461e450cf026c0169ed486a8e4d9c1331d8aec1e9fe945a19e5316e27a"
+    },
+    {
+      "path": "VERIFICACAO.json",
+      "bytes": 606,
+      "sha256": "3e627e71572186963a894d999c38945dc299de59577a096b5ddb6165436b4b42"
+    },
+    {
+      "path": "conferir_horarios.py",
+      "bytes": 4992,
+      "sha256": "e3002fe95427a51b73ef44188f3961e9455a452bdde5e8b206da6e3c782e14a5"
+    },
+    {
+      "path": "extrair_planilha.py",
+      "bytes": 4582,
+      "sha256": "ae0fd62e4c5c65fdf5b48fcc2071dd955b5b67596cbcf44d4c2d89b1fe3e9fd8"
+    },
+    {
+      "path": "fechar_carteira.py",
+      "bytes": 7722,
+      "sha256": "9f449e4ac84b332a3c291d28a866af4ea5d5d0f4649de0eca9a65d74c7e040d3"
+    },
+    {
+      "path": "originais/14.pendencias.xlsx",
+      "bytes": 49141481,
+      "sha256": "746fa46792749d2fe3f7c31f6cf56ec11292a582f50d1f7ffc966d774448e69f"
+    },
+    {
+      "path": "relatorio.py",
+      "bytes": 9409,
+      "sha256": "8abe0921cced29b5216ccdb07dd36cd1a5c423a5b59631c6ed8c4de610d1c5f7"
+    },
+    {
+      "path": "verificar.py",
+      "bytes": 4020,
+      "sha256": "f0eb25c20c5610cd19ca1ff1b42afc928afa214e3b7ff5295d6a7a1204039f8f"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "input_SHA256_verified": true,
+  "sheets": 14,
+  "blocks": 20,
+  "trade_records": 1706427,
+  "full_minutes_OHLC_quantity_strict_match": 60,
+  "requested_minutes_verified": 28,
+  "user_confirmed_sheet_year_correction": "02-04-25 -> 2026-04-02",
+  "clock_cases_resolved": 14,
+  "retained": 2,
+  "consumed": 12,
+  "independent_clock_decisions_match": true,
+  "original_per_trade_points_unchanged": true,
+  "portfolio_operations": 1109,
+  "portfolio_points": 27965,
+  "portfolio_DD": 7705,
+  "portfolio_pending": 0,
+  "individual_and_joint_curves_scalar_checked": 6,
+  "original_Model_D_unchanged": true
+}

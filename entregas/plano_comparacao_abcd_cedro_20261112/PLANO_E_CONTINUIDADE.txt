@@ -1,3 +1,15 @@
+ESTADO CANONICO — 01/12/2026
+Carteira reservada de quatro niveis: 14/14 horarios conferidos; ZERO pendencias.
++27.965 pontos, 1.109 operacoes; DD diario continuo7.705.
+2024 +12.205; 2025 +12.610; 2026jan-out +3.150.
+Leia entregas/v2_10/RETOMADA_DO_TRABALHO.txt e a pasta
+entregas/fechamento_14_horarios_20261201/ antes do historico abaixo.
+Configuracao, fontes, auditorias, curvas, PDF, XLSX e cache portatil preservados.
+Nao confundir esta carteira com o Modelo D original, que permanece inalterado.
+Aguardar orientacao para novos estudos; nao repetir coleta dos14casos.
+
+HISTORICO DO PLANO PRESERVADO:
+
 ESTADO CANONICO DE CONTINUIDADE — 24/11/2026
 Leia primeiro entregas/v2_10/RETOMADA_DO_TRABALHO.txt.
 A reserva atual tem quatro niveis, 14 duvidas de horario.
