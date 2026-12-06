@@ -278,8 +278,8 @@
     },
     {
       "path": "ModeloD_DEMO_v2_14_00_Quatro_Niveis.zip",
-      "bytes": 101100,
-      "sha256": "da906fa85c04df7627dd4201d6c352d31fb001694a4d93b5585ce9478e950c45"
+      "bytes": 101102,
+      "sha256": "82bf772497d16bb79c5dd1639ff77ec615cf1428512010033cb311ab417e7098"
     },
     {
       "path": "PRESERVACAO.json",
@@ -294,7 +294,7 @@
     {
       "path": "VALIDACAO.txt",
       "bytes": 818,
-      "sha256": "5fb7285ea41391dc854af25564c377ef29027d6204a7d3ff308f8e6d880f16c7"
+      "sha256": "afb8c0bcf144d741bf5454549aeb203d3bdce75fd440478f1efc75aa745bb5a6"
     },
     {
       "path": "configuracao/ModeloD_DEMO_v2_14_00_Observacao.set",
