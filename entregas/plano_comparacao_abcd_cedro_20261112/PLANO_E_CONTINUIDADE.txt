@@ -1,3 +1,9 @@
+ESTADO ATUAL06/12/2026: fonte do EA DEMO v2.14.00 implementado para carteira
+reservada de4niveis em entregas/v2_14_00_demo/.88checks locais passaram;
+compilacao MetaEditor e homologacao DEMO pendentes. Leia LEIA_PRIMEIRO da
+entrega e RETOMADA_DO_TRABALHO.txt. Carteira financeira01/12 preservada.
+Historico do plano abaixo; nao confundir estudos com execucao nativa.
+
 ESTADO CANONICO — 01/12/2026
 Carteira reservada de quatro niveis: 14/14 horarios conferidos; ZERO pendencias.
 +27.965 pontos, 1.109 operacoes; DD diario continuo7.705.

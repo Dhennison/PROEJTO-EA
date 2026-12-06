@@ -1,0 +1,355 @@
+{
+  "version": "2.14.00",
+  "MQL5_version": "2.140",
+  "date": "2026-12-06",
+  "native_compilation": "PENDING_USER_METAEDITOR",
+  "EX5_produced": false,
+  "demo_execution": "PENDING_NATIVE_HOMOLOGATION",
+  "checks_new": 88,
+  "checks_baseline_separate": 240,
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "checks_failed": 0,
+  "modified_MQL_sources": 12,
+  "unchanged_MQL_sources": 36,
+  "zip_verified": true,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 19,
+      "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793"
+    },
+    {
+      "path": "FONTES_ROLAGEM.txt",
+      "bytes": 1279,
+      "sha256": "f11c02ba1f27327e216db4703a3f74fa672ed00441924b4efe23f73e643fc6c7"
+    },
+    {
+      "path": "LEIA_PRIMEIRO.txt",
+      "bytes": 6987,
+      "sha256": "cad9eb17a2cead40c5ce985a5ebe03cbb299b2533d57b1fb1618893b1a4616b3"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/EA_ModeloD_Demo.mq5",
+      "bytes": 37031,
+      "sha256": "2221324bcd1f10f80c9c65574fa10a66ff9a1d967b4dbc1ec92ed16fcbc5867c"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_B3.mqh",
+      "bytes": 6382,
+      "sha256": "25f4dd3de8f2eede32ca75d456a154b7e5e7037dbc31c90036bf5a3c558d6122"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_B3File.mqh",
+      "bytes": 1141,
+      "sha256": "10cc0c77289b55b05fa5bf045d74a3e88567b63debf9e26d4e82b730f9eef6bc"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_B3Status.mqh",
+      "bytes": 2194,
+      "sha256": "29a174de81a53c10fbbe4ef94539a2271f821a017907580b03e0a0d64af1c59c"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_BrokerBoundary21305.mqh",
+      "bytes": 930,
+      "sha256": "c3e9287c02bd7d8b47f4ec71884d78be96879bcb768512762220a11ad2d65e9f"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Calendar.mqh",
+      "bytes": 2691,
+      "sha256": "3d9590d303abaa9d7ffb4cf0fd7fcf2a99802711b77c7cd508cabcc2b618de9a"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Chain.mqh",
+      "bytes": 8452,
+      "sha256": "b3f95f030d6dca9fb581895797a91343a517843bd107741ab16f22261c31e8e9"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Chart.mqh",
+      "bytes": 5433,
+      "sha256": "20089f66c522630d6322ce636b70c8a59cb1fc7e09219d76fba7a55c5dc832db"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Collect.mqh",
+      "bytes": 3102,
+      "sha256": "a219a69c82e090336bb23fd3e103146e209d56b8eb3f1cb05192e4f99e747b3c"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Context.mqh",
+      "bytes": 2944,
+      "sha256": "5974e3ae235b9a4e07f076d0bc385cc1c07656c525bafc0a2cd422ccd5f98484"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Contract.mqh",
+      "bytes": 1265,
+      "sha256": "371f5c1fa30d243c81849797b213ed503fa8cd4a3a4e0b63c0aa77fd7c09ec18"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Core.mqh",
+      "bytes": 6937,
+      "sha256": "9001593cbb3c758cb3754af92399e7594af4d70427a1052fe6561a4b9eecd201"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_CurrentCoverage.mqh",
+      "bytes": 3754,
+      "sha256": "d5c53453433ebcbef8ffa9ff8a878f64596c4a40e400cd2aa691190c1607e2d6"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_DailyAdapter.mqh",
+      "bytes": 4410,
+      "sha256": "a55a842a08d4be2d27aff0e782f3f2757cd80cb35c81549e88fbe05d02422e3c"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_DailyTerminal.mqh",
+      "bytes": 3083,
+      "sha256": "bff5b7820745d11d672e205bfa0561dfc95159d593064e8e6a9925889960aaf5"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_DayControl.mqh",
+      "bytes": 5665,
+      "sha256": "522bff8243e44640fb06cafd583840b60bcd80d2501dbed46ceab18a33deaad9"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Execution.mqh",
+      "bytes": 3375,
+      "sha256": "c43d3f0d470a3b5171c6db978e18f298ea0b6b2cdc6db69c6a51b38dcbece758"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_FonteDemo213.mqh",
+      "bytes": 2747,
+      "sha256": "b4abd2bdd0793c399b4f746fe156c2cd5f74b5a587d6730d29705407f4dfbb2b"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Freeze21305.mqh",
+      "bytes": 1756,
+      "sha256": "b55540fbf1ac7ffb3008d17259078729f0f4ed60fcee255422378b12688c2d0e"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Journal.mqh",
+      "bytes": 4905,
+      "sha256": "237a8d67f87babe149f645fe69c71621a6ccf77edccbe144bf6fa83e9cf2a5d2"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Lifecycle.mqh",
+      "bytes": 5066,
+      "sha256": "2012765705597eca5da94989fe91732a030ddc27d3c030355850d039447e4a22"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Liquidez21305.mqh",
+      "bytes": 1786,
+      "sha256": "90bbc0458c0b16c43c196b159ec8b3856ac52b1f16e1d266cb215f58a746f269"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Observer.mqh",
+      "bytes": 2550,
+      "sha256": "87f35698a1bb528a82086f98d6a5dafa8aae015bb9f8d29b018ef1c30d76875a"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_OpeningTicks.mqh",
+      "bytes": 3856,
+      "sha256": "840c860e1700dee7eacc96ced2de3857b865c35afe21fc7882ea71c1f0a7f7f1"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Operational.mqh",
+      "bytes": 24679,
+      "sha256": "694aea1c0d3d6562be95176c0a8787e6ae00dd4bee5c8bf4b1b7e32cbc91b53a"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_OperationalCodec.mqh",
+      "bytes": 21436,
+      "sha256": "bc225b335797a316b72701f6ed993e2d9ea6915979361c41ee411d23bd0f2ff4"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_OperationalFile.mqh",
+      "bytes": 3684,
+      "sha256": "72cd1fe90385a786f191e7cb144bce2ec53cf1fcf5a46353869ba8469cdd0ef3"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_OperationalTerminal.mqh",
+      "bytes": 8015,
+      "sha256": "01568a4802e4a6a4d03698e4a87eb767ec70ea813d880413353b5b24df7a26c3"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Protection.mqh",
+      "bytes": 1306,
+      "sha256": "26eb2272cc2cbe3228ffb8eadcddaf241dc093e17a154d8c6690df680b76271e"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_QueryEvidence.mqh",
+      "bytes": 2944,
+      "sha256": "4ac40920f97821f9218f2df01964d214eaee64d8b370e0403052dfa7d9b3fe81"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Recovery.mqh",
+      "bytes": 5505,
+      "sha256": "baf65cc0d171429b1d06e72ef8d50e8549c59bf2dc5ce35a079121a300e0d94d"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Recuperacao21303.mqh",
+      "bytes": 3449,
+      "sha256": "a3a4b64cc502f8748bd52040c3092997af971dd557cf5646ccbedad6f90f6fed"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Recuperacao21304.mqh",
+      "bytes": 2643,
+      "sha256": "3d16edb37e550a646a9e9286a7db85178b62657c68ac8ef60d1bfca0d45627d8"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Relatorio21305.mqh",
+      "bytes": 6849,
+      "sha256": "cfaf53bcbb714dfe3a19b63a64d07b629b7a8ff14940e8e986e54940ff0e8760"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Retomada21305.mqh",
+      "bytes": 4630,
+      "sha256": "c12f06eedb33d6a1685346e1c2b419a733ae62e3ba7c2127a22b32bb7fa6bc97"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Retry132.mqh",
+      "bytes": 1413,
+      "sha256": "2c2a83aa7e8e90ec3e23b19533a5faff6369957a85e5c120f0f7a512403b139b"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_RuntimeDemo213.mqh",
+      "bytes": 2334,
+      "sha256": "2012803d7577e68c42b1b17e1fee222883ad7ed233212d0552048f2002209a91"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_SessaoDemo213.mqh",
+      "bytes": 2213,
+      "sha256": "98f55078bd275efc7f06731193690d55b76f4f8a9784a4f3b269b86b423e5433"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Session.mqh",
+      "bytes": 2508,
+      "sha256": "eacb0f11be8711735b1e2cf21741fec947a5bed52f11b3bad3bb2c3236e539a4"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_SessoesVerificadas21305.mqh",
+      "bytes": 2630,
+      "sha256": "929af549c3e9419297ccf3dee000ee5b59f4b173f86ae05fa9049bc5acee9217"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_SparseM1615N.mqh",
+      "bytes": 1047,
+      "sha256": "4c84fc7fc298f51bb146cf9feeb3d92f47ce639a370bb348620ad34802031d6c"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Stream.mqh",
+      "bytes": 1933,
+      "sha256": "cf910a588277f618ab1bb6a447e022b9b1e75ba3c13572f8429561e46e8bc41f"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_StreamTerminal.mqh",
+      "bytes": 8809,
+      "sha256": "6e289f722d71733e37a9efe8162be327346c96d61ddcc7f20be5c0ace8103359"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_TerminalCollect.mqh",
+      "bytes": 5187,
+      "sha256": "02549ff4882c8851f78172e836b0b79e4c86eafb9a969a02f1449b91b661ea5f"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_TickAudit.mqh",
+      "bytes": 2848,
+      "sha256": "1da41cdea08e84bcd076f14935f9f5f1c387026cd0960bff162f088a7f33603a"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_TransporteDemo213.mqh",
+      "bytes": 12166,
+      "sha256": "91031dc8640217a8f639b1a7851cf7b4351ada680e59cfbdaa8ba3a0a214b4d8"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_VisibleCenter.mqh",
+      "bytes": 357,
+      "sha256": "f779bab9ac5372bc89e7cf8945dbf965a24c43fc946c655b7e4a67f6e1c9b626"
+    },
+    {
+      "path": "MQL5/Experts/ModeloD_Demo/ModeloD_Visual.mqh",
+      "bytes": 1352,
+      "sha256": "72b2971256c0967bd89ce512404c86d3756f2a1bbd6d032fb5b0356e6df1fc28"
+    },
+    {
+      "path": "MUDANCAS.txt",
+      "bytes": 1094,
+      "sha256": "1c6ed65053624cbe8cf8ff974c889b38f2e5d109cd7e2e3ce1857ac6dbb4d06e"
+    },
+    {
+      "path": "ModeloD_DEMO_v2_14_00_Quatro_Niveis.zip",
+      "bytes": 101100,
+      "sha256": "da906fa85c04df7627dd4201d6c352d31fb001694a4d93b5585ce9478e950c45"
+    },
+    {
+      "path": "PRESERVACAO.json",
+      "bytes": 11218,
+      "sha256": "2c9ae28a5b3dec099213fbb414fc422bea519916ee3b552bdd944611dd44f728"
+    },
+    {
+      "path": "REPLACEMENTS.json",
+      "bytes": 1467,
+      "sha256": "4d9be283c403bb92f4003a41b7d243fbd9cb3c812d44488e08205f714f148ddd"
+    },
+    {
+      "path": "VALIDACAO.txt",
+      "bytes": 818,
+      "sha256": "5fb7285ea41391dc854af25564c377ef29027d6204a7d3ff308f8e6d880f16c7"
+    },
+    {
+      "path": "configuracao/ModeloD_DEMO_v2_14_00_Observacao.set",
+      "bytes": 70,
+      "sha256": "5dc33d80a0e368c68274cdfab9fd827977b3ff8b16515e3acad0dff6ce02477a"
+    },
+    {
+      "path": "empacotar.py",
+      "bytes": 2567,
+      "sha256": "1003e10db3fa6075a3178b1ffdef3d31435da6a490300771642da603d9318054"
+    },
+    {
+      "path": "tests/check_mql_keywords.py",
+      "bytes": 1024,
+      "sha256": "a8e14af538241f07e1a79b47b8dbfd133bb22bb696e83fd991abae739f4c57a7"
+    },
+    {
+      "path": "tests/demo.cpp",
+      "bytes": 24380,
+      "sha256": "c76bdcbf5270f6c5570ebc0a32593425dd75a68ccfd273e7b6eceb1098c435e5"
+    },
+    {
+      "path": "tests/run_demo.py",
+      "bytes": 9153,
+      "sha256": "c0c1274e7d36429ab6cb877168cf614fe2282e954692aa3c6dd00541c5115331"
+    },
+    {
+      "path": "validacao/COMPILACAO_LOCAL.txt",
+      "bytes": 3505,
+      "sha256": "be6a076f4d02ff8449e0770bae6d49edf02470fff72a72028a6e93e58acb1ecf"
+    },
+    {
+      "path": "validacao/MQL_KEYWORDS.txt",
+      "bytes": 102,
+      "sha256": "2e8ae8097a5f61cccceea81359335d8221d3d1a7cefd3089a9b586fedc82a1df"
+    },
+    {
+      "path": "validacao/TESTES_LOCAIS.txt",
+      "bytes": 314556,
+      "sha256": "0bc74b765764f6e431cd5d53dec7d60432bf125c890c177110b6208dbba66ffe"
+    },
+    {
+      "path": "validacao/baseline_v2_13_05/COMPILACAO_LOCAL.txt",
+      "bytes": 3505,
+      "sha256": "6b9b0fb613b8240d79a1ba0854c04d32b3d6652f1d2a1e3c63c958ad9109f253"
+    },
+    {
+      "path": "validacao/baseline_v2_13_05/MQL_KEYWORDS.txt",
+      "bytes": 102,
+      "sha256": "2e8ae8097a5f61cccceea81359335d8221d3d1a7cefd3089a9b586fedc82a1df"
+    },
+    {
+      "path": "validacao/baseline_v2_13_05/TESTES_LOCAIS.txt",
+      "bytes": 429482,
+      "sha256": "006e1a3f8af155ce817fc15471f0fe754e900185017797f0d285796f2f1528a8"
+    }
+  ]
+}

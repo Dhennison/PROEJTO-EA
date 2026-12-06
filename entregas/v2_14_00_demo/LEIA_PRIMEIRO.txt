@@ -1,0 +1,108 @@
+MODELO D DEMO v2.14.00 — CARTEIRA RESERVADA DE QUATRO NIVEIS
+Entrega: 06/12/2026. Base preservada: v2.13.05, branch entrega-modelod-v2-10-20261030.
+Codigo fonte preparado e validado localmente. Compilacao MQL5 nativa e
+homologacao no MT5 do usuario AINDA PENDENTES. Nenhum EX5 foi produzido aqui.
+Versao numerica MQL5: 2.140; entrega completa2.14.00 na descricao, grafico e START.
+
+REGRAS IMPLEMENTADAS
+S23,6% BUY LIMIT: stop200, alvo500, sem espera.
+S38,2% BUY LIMIT: stop200, alvo1000, espera300.000ms da abertura efetiva.
+S61,8% BUY LIMIT: stop100, alvo no S50% original, mesma espera.
+R61,8% SELL LIMIT: stop375, alvo1000, sem espera.
+Um contrato por nivel por padrao; uma entrada por nivel/dia, sem reentrada,
+com oportunidades independentes e simultaneidade. Sem stop financeiro conjunto.
+O reenvio tecnico ja existente so vale para cancelamento comprovado SEM
+execucao e SEM toque, mantendo todas as verificacoes e geracoes do diario.
+
+INVALIDACAO PELA ABERTURA — ANTES DE QUALQUER ESPERA
+Abertura efetiva < suporte matematico: suporte INVALIDO POR TODO O DIA.
+Abertura efetiva > resistencia matematica: resistencia INVALIDA POR TODO O DIA.
+Aplica-se separadamente a S23,6, S38,2, S61,8 e R61,8. O prazo de5min nao
+revalida abertura invalida. O retorno do preco e reinicios tambem nao revalidam.
+Na igualdade a regra de lado permite, mas o primeiro negocio JA TOCOU o nivel:
+oportunidade consumida, sem ordem nesse nivel pelo restante do dia.
+O filtro geometricamente bloqueado continua sendo verificado antes da grade:
+ajuste<=S200 bloqueia compras; ajuste>=R200 bloqueia vendas, incluindo igualdade.
+
+ESPERA, TOQUES E PRECO DAS ORDENS
+Abertura e o PRIMEIRO NEGOCIO EFETIVO do contrato, nao09h fixo nem gradeM5.
+Exemplo09:03:18.148 -> liberacao09:08:18.148. Toque anterior ou nesse instante
+consome a oportunidade. A cobertura do adaptador termina em agora exclusivo:
+por isso o envio exige agora ESTRITAMENTE POSTERIOR a liberacao, para incluir
+os negocios daquele milissegundo na verificacao. Envia no primeiro ciclo
+subsequente elegivel com dados e inventario conferidos; o timer de2s, consultas,
+latencia e aceite da corretora nao garantem envio/execucao no milissegundo exato.
+Se o EA for anexado depois de um primeiro toque, nao cria operacao retroativa.
+Matematica de pivots/Ajuste, toques inclusivos e saltos preservada. Entrada,
+SL e TP matematicos congelados e normalizados individualmente na grade de5.
+Stops/alvos fixos sao ancorados no nivel, nao recalculados pelo fill com slippage.
+
+GRAFICO E RELATORIO
+S23,6 fica visivel como entrada; R38,2 deixa de ser tracado como entrada.
+S50 segue visivel, identificado como alvo de S61,8; sem ordem propria.
+S38,2, S61,8, R61,8 e extremos R200/S200 continuam no plano visual.
+Indicador independente de Ajuste e seus objetos nao sao alterados.
+CSV de execucao atual: Common\Files\MDD21400_PONTOS_<contexto>_<data>.csv.
+Quatro niveis mais total em sessoes novas; sessoes antigas mantem seus nomes.
+Relatorios antigos MDD21305 nao sao sobrescritos por esta entrega.
+
+INSTALACAO NO MT5 DEMO
+1. Baixe ModeloD_DEMO_v2_14_00_Quatro_Niveis.zip e extraia.
+2. Remova somente EA_ModeloD_Demo do grafico. Preserve o indicador de Ajuste.
+3. No MT5 correto: Arquivo -> Abrir Pasta de Dados.
+4. Copie a pasta MQL5 do ZIP para essa RAIZ, mesclando/substituindo os fontes.
+   Nao cole dentro da MQL5 existente. Nao apague Common\Files.
+5. F4; abra MQL5\Experts\ModeloD_Demo\EA_ModeloD_Demo.mq5; pressioneF7.
+6. Confira o resultado nativo da compilacao antes de anexar o EA. O pacote
+   contem fonte, nao um executavel novo: compilar e necessario para substituir
+   o EX5 anterior. A descricao deve mostrar Modelo D DEMO v2.14.00.
+7. Use o mesmo grafico WIN$N, conta DEMO Hedge BRL, mesma Instancia ja usada,
+   VolumePorNivel=1, IntervaloSegundos=2. Para enviar ordens no simulador:
+   ExecutarNaDemo=true e AlgoTrading ativo. Padrao do fonte continua false
+   para observacao; o preset opcional e tambem de observacao.
+8. Confirme START;v=2.14.00_DEMO e a linha ESTRATEGIA21400 com os quatro niveis.
+   Confira Ajuste B3, contrato, abertura e logs de elegibilidade antes de avaliar
+   entradas. Os dois niveis com espera nao devem aparecer como pendentes cedo.
+Preferir instalar ANTES da abertura do proximo pregao; o calendario operacional
+herdado e WIN/2026. Nao ha liberacao automatica para2027, WDO ou conta real.
+
+DIARIO, POSICOES ANTIGAS E TROCA DE VERSAO
+Mesmos caminhos de lock/diario, conta, servidor, Instancia e IDs0..4. S23 recebe
+ID5 proprio; nunca reaproveita ID1/S50. Internamente6slots, apenas4entradas:
+os dois IDs antigos ficam reservados e inativos nas sessoes novas.
+Snapshots antigos completos de5slots continuam legiveis, assim como novos de6
+ou mistos entre datas. FormatoMDOP1 e historico append-only preservados.
+A assinatura MD4_21400_ identifica as novas sessoes e impede novos pedidos da
+estrategia antiga. Nao altera SL/TP de posicoes antigas ja pertencentes ao EA:
+continua gerindo-as pelos precos congelados da origem, com protecao e corte.
+Se a sessao do MESMO DIA ja foi congelada pela versao antiga, registra conflito
+e bloqueia novas entradas; nao migra regras/consumos ou apaga o pregao.
+Nao rode as duas versoes juntas. Nao troque Instancia para contornar bloqueio.
+Depois de gravar sessoes novas, nao voltar a2.13.05 usando esse diario: ela nao
+reconhece ID5. Versao antiga e fontes originais permanecem arquivados no GitHub.
+
+VALIDACAO
+88 verificacoes da nova versao passaram com AddressSanitizer/UBSan:
+formulas, grade, abertura invalida por nivel, igualdade/toque, espera exata,
+abertura atrasada, reinicio antes/depois da liberacao, primeiro toque consumido,
+independencia,4pedidos, diario antigo/novo/misto, ausencia de dados, parcial6+4,
+SLTP, fechamento de compra, corte desconectado, arquivamento de6slots,
+permissoes DEMO e relatorios. As240 verificacoes da base original passaram
+separadamente como referencia: nao sao240 testes da estrategia nova.
+Provas: validacao/TESTES_LOCAIS.txt, MQL_KEYWORDS.txt e COMPILACAO_LOCAL.txt.
+APIs SIMULADAS: nao houve login, envio de ordem ou teste visual em um MT5 real.
+Compilacao MetaEditor, grafico, dados nativos e execucao DEMO devem ser conferidos.
+
+ROLAGEM DE DEZEMBRO
+Acrescentado somente o cadastro WING27 para negociacao nas datas de2026,
+com vencimento17/02/2027 calculado pela regra contratual B3 e exigindo a
+mesma data nas propriedades da corretora. WINZ26 apos16/12 continua bloqueado.
+Nao escolhe contrato por data/volume: permanece a identificacao no WIN$N.
+Nao libera operacoes em2027 nem fornece calendario2027. Fontes e limite em
+FONTES_ROLAGEM.txt; divergencia no vencimento nativo bloqueia a entrada.
+
+ESTUDOS PRESERVADOS
+A carteira financeira fechada continua+27.965 pontos, DD diario continuo7.705,
+1.109 operacoes em jan/2024–out/2026. Nao foi recalculada nem equiparada a uma
+execucao real. M1+Replay pontual e Cedro conforme fontes do fechamento01/12.
+O Modelo D original e todos os estudos antigos permanecem inalterados.

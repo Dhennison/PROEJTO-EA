@@ -1,0 +1,12 @@
+VALIDACAO LOCAL —06/12/2026
+NOVA VERSAO2.14.00:84 checks,0falhas; AddressSanitizer e UBSan ativos.
+BASE ORIGINAL2.13.05:240checks,0falhas; mesmas sanitizacoes, rodada independente.
+Python:
+python entregas/v2_14_00_demo/tests/run_demo.py --sanitize --report-dir /tmp/teste214
+python entregas/v2_13_05_demo/tests/run_demo.py --sanitize --report-dir /tmp/base21305
+O harness adapta os mesmos fontes MQL para C++ e fornece mocks das APIs MT5.
+Nao e compilador MQL5. A traducao remove #property/input e adapta arrays.
+Arquivos fonte nativos nao recebem essa traducao. Nao ha EX5 nesta entrega.
+Check de palavras reservadas passou. Includes locais e integridade do ZIP
+conferidos no empacotamento. Logs de avisos herdados do compilador C++ mantidos.
+Compilacao MetaEditor e homologacao na conta DEMO permanecem pendentes.

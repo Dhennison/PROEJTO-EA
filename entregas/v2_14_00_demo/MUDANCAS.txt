@@ -1,0 +1,16 @@
+MUDANCAS SOBRE A V2.13.05
+Core: S23 ID5; SL/TP dos quatro niveis aprovados; S50/R38 sem entrada nova.
+Recovery: reconhece Magic do ID5 sem alterar os IDs0..4.
+Operational/Codec:6slots novos, leitura5antigos, politica de entrada por assinatura,
+arquivamento e validacao de grupos completos; historico nao e reescrito.
+DayControl/CurrentCoverage/TickAudit: todos os seis IDs sao acompanhados;
+regras de abertura e primeiro toque preservadas, liberacao apos300000ms.
+EA/Transporte: revalidam assinatura, abertura, geometria e espera; descricao,
+START e grafico com versao completa2.14.00; mesmos caminhos operacionais.
+Visual: S23 visivel, R38 oculto; S50 visivel como referencia de alvo.
+Relatorio: S23 nomeado e antigos inativos omitidos nas sessoes novas;
+novo prefixo de CSV para preservar relatorios antigos.
+Sem alteracao nos demais modulos: transporte/protecao/parciais/corte,
+fonte B3, selecao de contrato, permissoes e gestao de posicoes herdados.
+Calendar: cadastra WING27 para rolagem em2026; nao libera datas de2027.
+Apertura e geometria usam precos matematicos antes de normalizacao.

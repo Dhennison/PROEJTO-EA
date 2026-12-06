@@ -1,3 +1,39 @@
+RETOMADA ATUALIZADA —06/12/2026 — EA DEMO v2.14.00 PREPARADO
+Branch: entrega-modelod-v2-10-20261030. Leia este bloco antes do historico.
+Novo fonte/pacote: entregas/v2_14_00_demo/; base2.13.05 preservada.
+EA_ModeloD_Demo.mq5, #property version2.140; versao completa2.14.00 visivel.
+Implementados S23BUY200/500sem espera; S38BUY200/1000com300000ms;
+S61BUY100/alvoS50com300000ms; R61SELL375/1000sem espera.
+ABERTURA EFETIVA abaixo de suporte invalida aquele suporte por TODO O DIA;
+acima de resistencia invalida resistencia. Espera nao revalida nivel. Na
+igualdade primeiro negocio ja e toque e consome. Toque ate liberacao inclusive
+consome; sem reentrada, niveis independentes. Demais regras herdadas preservadas.
+
+VALIDACAO:88verificacoes da nova versao passaram com ASan/UBSan; base original
+240checks passou separadamente. Dados/API simulados; nenhuma ordem real enviada.
+AINDA PENDENTES: F7 no MetaEditor e homologacao de instalacao/dados/grafico/
+execucao no MT5 DEMO do usuario. NenhumEX5produzido aqui, sem MetaEditor local.
+Proximo: baixar ZIP, copiar MQL5 na RAIZ da pasta de dados, compilar fonte,
+conferir log, anexar mesma Instancia,Volume1,Timer2;ExecutarNaDemo=true para
+ordens no simulador. Conta real continua bloqueada; ver LEIA_PRIMEIRO da entrega.
+Nao apagar Common/Files nem trocar Instancia. IDs antigos0..4 mantidos; S23ID5
+proprio. Mesmo diario/lock; le estados antigos5slots e novos6. Sessao antiga
+ja congelada no mesmo dia bloqueia mudanca intradia; posicoes antigas seguem
+SL/TP congelados, protecao e corte. Preferir instalacao antes do proximo pregao.
+Depois do novo diario nao fazer downgrade para2.13.05. Cadastro WING27 incluido
+para rolagem em dezembro, com vencimento nativo obrigatoriamente conferido.
+Calendario de datas operacionais continua2026;
+sem autorizacao automatica para2027/WDO. Novo EA futuro em OUTRAbranch, apenas
+quando usuario definir suas regras; nao iniciar agora.
+
+O estudo financeiro fechado01/12 continua+27.965/DD7.705/1109operacoes,
+2024+12.205/2025+12.610/2026jan-out+3.150, zero14pendencias. Nao recalculado.
+Modelo D original e meses fechados preservados;50/250standby; nao reabrir
+controle10/07/2026dispensado; nao comprar historico. Fontes e limites no bloco
+01/12 abaixo. Mensagem para novo chat atualizada na mesma pasta v2_10.
+
+================ HISTORICO PRESERVADO =================
+
 RETOMADA ATUALIZADA — 01/12/2026 — ESTADO ATUAL; LEIA ANTES DO HISTORICO
 Branch: entrega-modelod-v2-10-20261030
 

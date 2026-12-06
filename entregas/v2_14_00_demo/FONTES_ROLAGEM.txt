@@ -1,0 +1,17 @@
+CADASTRO WING27 PARA A ROLAGEM DE DEZEMBRO/2026 —06/12/2026
+Fonte primaria B3, ficha do Futuro Mini de Ibovespa:
+https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/futuro-mini-de-ibovespa.htm
+Regra: vencimentos em meses pares; quarta-feira mais proxima do dia15.
+Especificacao contratual republicada em2026, Anexo16:
+https://www.b3.com.br/data/files/91/13/BC/F1/1DEE0A105BF9020AAC094EA8/OC%20062-2026-VPC%20DESLISTAGEM%20DO%20FUTURO%20DE%20SP%20MERVAL%20E%20REPUBLICACAO%20DOS%20CONTRATOS%20DE%20DERIVATIVOS%20DE%20EQUITIES_PT.pdf
+A regra preve proxima sessao caso a data calculada nao tenha negociacao.
+
+Data cadastrada:17/02/2027. E a quarta mais proxima de15/02/2027:
+quartas10/02(distancia5dias) e17/02(distancia2dias).
+A data e calculada pela regra contratual; nao e uma afirmacao de que todo o
+calendario de feriados de2027 foi homologado. O adaptador ainda deve ler
+SYMBOL_EXPIRATION_TIME e comprovar exatamente20270217; divergencia bloqueia.
+O calendario de DATAS OPERACIONAIS continua restrito a2026. O cadastro serve
+somente para o contrato seguinte que pode ser selecionado no WIN$N em2026.
+Nao muda a selecao pelo WIN$N, nao antecipa uma troca e nao escolhe por volume.
+Nenhum teste com propriedades simuladas substitui a verificacao nativa.
