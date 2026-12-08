@@ -411,11 +411,14 @@ Não usar Last como preço da solicitação de fechamento. Bid/Ask são referên
 o deal devolvido pela corretora comprova o preço efetivamente executado.
 
 Preenchimento do fechamento:
-1) FOK, se SYMBOL_FILLING_MODE permitir;
-2) caso contrário IOC, se permitir;
-3) caso contrário conserva RETURN nos modos compatíveis;
+1) ORDER_FILLING_FOK, se SYMBOL_FILLING_MODE permitir;
+2) caso contrário ORDER_FILLING_IOC, se permitir;
+3) caso contrário conserva ORDER_FILLING_RETURN nos modos compatíveis;
 4) se o símbolo for de execução MARKET e não permitir FOK/IOC, bloqueia essa
    montagem, pois RETURN não é compatível nesse caso.
+FOK exige o volume integral conforme as regras do servidor; IOC permite executar
+o disponível e cancelar o restante imediato da solicitação. RETURN tem outra
+política de saldo, por isso deve ser usado somente nos modos compatíveis.
 Uma execução parcial exige conciliar e tratar o residual remanescente.
 
 Não há política personalizada de desvio/slippage neste montador:

@@ -3,7 +3,7 @@
   "scope": "Documentacao descritiva do fluxo operacional existente; nenhuma alteracao no EA",
   "source_commit": "831574522f0439fac425645fd82e31c7155d0723",
   "document": "Funcionamento_Ordens_ModeloD_v2_14_00.txt",
-  "document_sha256": "915d042ae67477b7ebd8fa6cd57b49bc4d7cfeb0d8c8c97570bd8639bf6c1d51",
+  "document_sha256": "e46a0a3fba020206dd2a1cbf9dcd81ef59e2a6f1830640cf8d98e5c92f9f2a6f",
   "source_files": [
     {
       "path": "entregas/v2_14_00_demo/MQL5/Experts/ModeloD_Demo/EA_ModeloD_Demo.mq5",
