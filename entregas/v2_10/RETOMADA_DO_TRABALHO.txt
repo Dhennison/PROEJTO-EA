@@ -1,3 +1,28 @@
+RETOMADA ATUALIZADA — 08/12/2026 — DOCUMENTACAO OPERACIONAL
+Leia primeiro este bloco; historico anterior preservado abaixo.
+TXT completo de leitura/envio/cancelamento/reenvio/protecao/corte:
+entregas/documentacao_fluxo_ordens_20261208/Funcionamento_Ordens_ModeloD_v2_14_00.txt
+Fontes conferidos no commit831574522f0439fac425645fd82e31c7155d0723;
+recibo SHA256 em FONTES_E_RECIBO.json na mesma pasta. Nenhum codigo, pacote,
+estudo financeiro ou regra foi alterado nesta atualizacao documental.
+
+ATUALIZACAO DA VALIDACAO NATIVA RECEBIDA DO USUARIO
+Em06/12/2026 o usuario compilou no MetaEditor:0errors,0warnings,8200ms.
+Inicializacao XP DEMO Hedge BRL:START2.14.00;diario reaberto e validado,
+revision277;ESTRATEGIA21400com4niveis;ALL_CHAINS_RECONCILED;unresolved0.
+Estava bloqueado por FRESH_BROKER_TIME_REQUIRED_AFTER_RESTART no domingo.
+Portanto COMPILACAO E INICIALIZACAO NATIVAS FORAM OBSERVADAS; os blocos antigos
+que as descrevem como totalmente pendentes antecedem esses retornos.
+Nao recebemos aqui novos logs de pregao07/12ou08/12. Operacao e todos os caminhos
+nativos continuam sem homologacao completa comprovada. Nao prometer que o
+backtest equivale a fills reais ou que conta real esteja liberada.
+
+Novo EA pertence a OUTRO REPOSITORIO, ea-dolar-indice. Usuario corrigiu a ideia
+de nova branch: nao misturar projetos. O TXT atual e uma referencia para copiar
+a arquitetura com IDs/arquivos proprios; nao autoriza alterar o outro EA daqui.
+
+================ HISTORICO PRESERVADO =================
+
 RETOMADA ATUALIZADA —06/12/2026 — EA DEMO v2.14.00 PREPARADO
 Branch: entrega-modelod-v2-10-20261030. Leia este bloco antes do historico.
 Novo fonte/pacote: entregas/v2_14_00_demo/; base2.13.05 preservada.

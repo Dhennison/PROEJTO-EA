@@ -1,3 +1,12 @@
+ATUALIZACAO08/12/2026: leia primeiro o bloco mais recente do TXT de retomada.
+Usuario reportou compilacao nativa2.14.00com0erros/0avisos e inicializacao na
+XP DEMO em06/12, diario validado revision277. Ainda nao foram recebidos aqui
+logs posteriores comprovando os caminhos em pregao. Nao repetir como pendente
+a compilacao ja reportada; validar a operacao pelos novos logs do usuario.
+Documento operacional completo:entregas/documentacao_fluxo_ordens_20261208/Funcionamento_Ordens_ModeloD_v2_14_00.txt.
+Novo projeto em repositorio independente ea-dolar-indice, nao em outra branch
+deste repositorio. Historico da mensagem anterior preservado abaixo.
+
 Retome https://github.com/Dhennison/PROEJTO-EA na branch entrega-modelod-v2-10-20261030. Leia primeiro entregas/v2_10/RETOMADA_DO_TRABALHO.txt (bloco06/12/2026) e entregas/v2_14_00_demo/LEIA_PRIMEIRO.txt.
 
 O fonte do EA DEMO v2.14.00 foi preparado a partir da2.13.05 preservada: S23,6 compra200/500SEM espera; S38,2 compra200/1000COM300000ms da abertura efetiva; S61,8 compra100/alvoS50COM a mesma espera; R61,8 venda375/1000SEM espera. Suporte acima da abertura ou resistencia abaixo dela ficam invalidos todo o dia, independentemente da espera. Igualdade na abertura e primeiro toque. Toque ate liberacao inclusive consome; ordens limitadas, niveis independentes, sem reentrada. Demais regras do Modelo D preservadas.

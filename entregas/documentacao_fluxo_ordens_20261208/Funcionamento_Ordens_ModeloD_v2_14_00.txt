@@ -1,0 +1,543 @@
+FUNCIONAMENTO OPERACIONAL DO EA MODELO D DEMO v2.14.00
+Leitura de preços, pendentes, cancelamentos, reenvios e encerramentos
+Documento para orientar a adaptação do novo EA WIN/WDO — 08/12/2026
+
+BASE E ESCOPO
+
+Este documento descreve o código do Modelo D DEMO v2.14.00 no repositório
+https://github.com/Dhennison/PROEJTO-EA
+Branch: entrega-modelod-v2-10-20261030
+Fonte conferido no commit:831574522f0439fac425645fd82e31c7155d0723.
+Pasta: entregas/v2_14_00_demo/MQL5/Experts/ModeloD_Demo/.
+
+É uma descrição da implementação existente, e não uma especificação de novas
+regras de entrada para o outro EA. O novo projeto deve ter repositório, nomes,
+Magic Numbers, comentários, diário, locks e relatórios próprios. Não compartilhar
+arquivos operacionais ou identificadores entre os dois EAs.
+Não alterar o Modelo D para adaptar o outro projeto.
+
+1. VISÃO GERAL
+
+O EA não espera o preço tocar para então abrir uma posição a mercado.
+Depois de conferir dados e elegibilidade, ele envia uma ordem LIMIT ao servidor,
+no preço fixo do nível. A corretora/bolsa administra sua eventual execução.
+O EA acompanha negócios, ordens, posições e histórico para gerir a oportunidade.
+
+Fluxo resumido:
+identificar contrato -> validar sessão/dados/abertura -> congelar níveis ->
+reconstruir toques -> validar oportunidade e eventual espera -> conferir conta,
+propriedades e inventário -> gravar a tentativa -> enviar pendente -> conferir
+aceite e negócios -> proteger posições e gerir saldo pendente -> encerrar quando
+devido -> confirmar os efeitos no servidor e preservar o diário.
+
+Cada nível é independente. Pode haver ordens e posições simultâneas em níveis
+diferentes, inclusive compra e venda, em conta Hedge. Não há cancelamento global
+ou bloqueio dos outros níveis só porque um deles executou ou parou.
+Não foi criado stop financeiro conjunto para esta carteira.
+
+2. QUAL ATIVO É LIDO E QUAL RECEBE A ORDEM
+
+O gráfico WIN$N serve para identificar o contrato e apresentar o EA.
+A descrição é lida por SymbolInfoString(..., SYMBOL_DESCRIPTION).
+O código extrai o ticker WIN entre parênteses e valida sua identidade.
+Exemplo observado na XP: descrição do WIN$N indicando (WINZ26).
+Não escolhe automaticamente por volume ou apenas pela data de vencimento.
+
+Dados diários, abertura, ticks, cotações Bid/Ask, propriedades, ordens e posições
+são consultados no CONTRATO REAL identificado. request.symbol recebe esse
+contrato, por exemplo WINZ26; não é uma ordem enviada ao contínuo WIN$N.
+
+Máxima, mínima e fechamento do pregão anterior são do mesmo contrato. Abertura
+é confirmada pelo primeiro negócio efetivo da sessão e confrontada com os dados
+diários. O Ajuste B3 usado pelo Modelo D também deve corresponder ao contrato e
+às datas corretas. Essas são regras desta estratégia; não impor Ajuste ao novo
+EA se ele não o utilizar.
+
+Contrato, referências e preços ficam congelados por pregão. Se o contínuo mudar
+de contrato durante o dia, bloquear novas entradas por conflito; não remapear
+ordens/posições existentes. Continuar sua gestão no contrato original com os
+preços congelados. A simples mudança de descrição não é, sozinha, motivo para
+cancelar todas as pendentes ou zerar todas as posições.
+
+3. LAST, BID E ASK: FUNÇÕES DISTINTAS
+
+LAST = preço do último negócio informado pelo feed.
+BID = melhor oferta de compra informada pela corretora.
+ASK = melhor oferta de venda informada pela corretora.
+
+LAST é utilizado para:
+- confirmar a abertura efetiva, com horário do negócio;
+- reconstruir e registrar o primeiro toque em cada nível;
+- verificar movimentos e limites estratégicos de SL/TP no acompanhamento;
+- conferir a sequência histórica, em vez de supor a trajetória dentro do candle.
+
+BID e ASK são utilizados para:
+- verificar a distância entre a pendente e o mercado antes do envio;
+- respeitar as propriedades de Stops Level e Freeze Level;
+- fornecer o preço de referência ao solicitar fechamento a mercado.
+
+O PREÇO DA ENTRADA é o nível calculado e normalizado. Não é substituído pelo
+Last, pelo Bid ou pelo Ask no momento do envio. Não há preço móvel perseguindo
+cotação para tentar obter execução.
+
+Uma observação Last no nível NÃO comprova que nossa ordem executou. Fila,
+liquidez, volume, prioridade, horário de aceite e regras do servidor importam.
+Uma alteração apenas de Bid/Ask também não é automaticamente um toque Last.
+A execução é demonstrada pelos negócios (deals) associados à origem da ordem.
+
+No WIN, não presumir que toda execução de Limit ou acionamento de SL/TP segue
+exclusivamente uma fórmula local baseada em Bid/Ask. O EA envia preços; a
+corretora/bolsa aplica suas regras e devolve os negócios efetivamente executados.
+
+4. COMO OS NEGÓCIOS E O TEMPO SÃO ACOMPANHADOS
+
+O processamento operacional roda por OnTimer, configurado em2 segundos.
+Não depende de fechar candle M5, nem usa apenas o último tick da tela.
+OnTradeTransaction registra a ocorrência de transações; a confirmação e a gestão
+são feitas por consultas e conciliação do estado completo nos ciclos do timer.
+
+O adaptador usa CopyTicksRange. Na coleta de negócios, consulta COPY_TICKS_ALL
+e filtra flags LAST/VOLUME/BUY/SELL, preservando os registros relevantes.
+Ticks com o mesmo milissegundo conservam a ordem fornecida pela fonte.
+São verificadas ordem temporal, preços válidos, erros e limites de coleta.
+Minutos completos são confrontados com candles M1. Isso verifica consistência,
+mas não certifica de modo independente que o provedor nunca omitiu negócios.
+
+O histórico desde a abertura e a cauda atual precisam estar conferidos para
+liberar novas entradas. Só transcorrerem5 minutos não basta.
+Reconstrução é feita em blocos limitados, com controle de cursor e tentativas.
+Falha de dados bloqueia entradas; não é prova automática de toque/stop/cancelamento.
+Durante reconstrução, posições e pendentes conhecidas continuam sendo geridas
+pelas evidências disponíveis, proteções do servidor e corte de horário.
+
+O relógio é validado com informações UTC/servidor e progressão do relógio local.
+O adaptador atual exige o fuso B3 esperado (-10800segundos).
+Após reinício exige atualização recente de horário da corretora, além das
+amostras iniciais. FRESH_BROKER_TIME_REQUIRED_AFTER_RESTART não é um sinal de
+entrada nem autorização para trocar manualmente o horário ou apagar o diário.
+
+5. ELEGIBILIDADE ANTES DE ENVIAR
+
+São exigidos, entre outros:
+- conta DEMO, Hedge e BRL; conta real/contest/netting não são aceitas;
+- ExecutarNaDemo=true, conexão e permissões de negociação habilitadas;
+- identidade da conta/servidor/Instância preservada e lock exclusivo;
+- contrato real, sessão, vencimento e referências válidos;
+- abertura válida para aquele nível e ausência de bloqueio geométrico;
+- histórico atual suficiente, nível sem primeiro toque já perdido;
+- ausência de operação consumida, pedido incerto ou origem já vinculada;
+- espera individual cumprida, quando aplicável, e horário anterior ao corte;
+- propriedades de negociação, volume, margem e inventário conferidos.
+
+Se abertura < suporte matemático, esse suporte é inválido TODO O DIA.
+Se abertura > resistência matemática, essa resistência é inválida TODO O DIA.
+Aguardar5 minutos, o preço voltar ou reiniciar o EA não revalida a abertura.
+Abertura exatamente no nível já constitui primeiro toque e consome a oportunidade.
+Essas verificações estratégicas usam o nível matemático antes do arredondamento.
+
+No Modelo D atual, ajuste<=S200 bloqueia compras e ajuste>=R200 bloqueia vendas,
+inclusive igualdade. Este filtro pertence ao Modelo D, não à mecânica universal
+de envio de ordens que o novo EA necessariamente deve herdar.
+
+6. CONFIGURAÇÃO ATUAL DAS ENTRADAS
+
+Nível    Direção      Stop       Alvo                  Espera
+S23,6    BUY LIMIT    200        500                   nenhuma
+S38,2    BUY LIMIT    200        1000                  300.000ms
+S61,8    BUY LIMIT    100        S50 original           300.000ms
+R61,8    SELL LIMIT   375        1000                  nenhuma
+
+VolumePorNivel padrão=1. Uma oportunidade de operação por nível e pregão.
+Sem reentrada após execução, inclusive parcial. S50 e R38,2 não são entradas
+novas desta versão; seus IDs antigos continuam reservados ao histórico.
+
+Nos dois níveis com espera:
+liberação = horário do PRIMEIRO NEGÓCIO EFETIVO +300.000ms.
+Exemplo09:03:18.148 ->09:08:18.148. Não é a grade fixa dos candles M5.
+Qualquer toque até a liberação, INCLUSIVE, consome a oportunidade no dia.
+A coleta atual é [início,agora); por isso o envio exige agora estritamente
+posterior à liberação, para incluir os negócios naquele milissegundo.
+O primeiro ciclo válido pode ser posterior por causa do timer e das consultas.
+Não há promessa de envio/aceite no milissegundo exato da liberação.
+
+7. NORMALIZAÇÃO E PREÇOS FIXOS
+
+Os preços matemáticos de entrada, SL e TP ficam congelados no pregão.
+Cada preço é arredondado individualmente pela função:
+preço_normalizado =5 * floor(preço_matemático/5 +0,5).
+O EA atual exige SYMBOL_TRADE_TICK_SIZE=5, próprio do WIN.
+Não utiliza NormalizeDouble isoladamente como substituto da grade de negociação.
+
+O stop e o alvo não são recalculados a partir do preço médio executado.
+Slippage na entrada não desloca automaticamente SL/TP nem cria trailing stop,
+breakeven ou alvo móvel. O relatório distingue preço matemático, solicitado e
+executado.
+
+PARA O NOVO EA WDO/WIN: não copiar o número 5 como se servisse a ambos. Consultar e
+validar a grade de cada ativo. Separar tick size, SYMBOL_POINT, valor monetário
+do tick e quantidade de contratos; são informações diferentes.
+
+8. TIPO E MONTAGEM DA ORDEM PENDENTE
+
+Envio nativo síncrono por OrderSend(MqlTradeRequest, MqlTradeResult).
+Não usa entrada a mercado, BUY STOP, SELL STOP ou STOP LIMIT para estes níveis.
+
+Campos essenciais:
+action       = TRADE_ACTION_PENDING
+symbol       = contrato real validado
+magic        = identificação própria da Instância e do nível
+type         = ORDER_TYPE_BUY_LIMIT ou ORDER_TYPE_SELL_LIMIT
+volume       = volume congelado para o nível
+price        = entry_tick, preço normalizado do nível
+sl           = sl_tick, proteção fixa normalizada
+tp           = tp_tick, alvo fixo normalizado
+type_filling = ORDER_FILLING_RETURN
+comment      = chave da oportunidade + geração auditável da tentativa
+
+BUY LIMIT busca comprar naquele limite ou em condição melhor, conforme execução
+do servidor; SELL LIMIT busca vender naquele limite ou em condição melhor.
+Não converter em ordem a mercado só porque o preço se aproximou ou ultrapassou.
+
+A validade é escolhida consultando SYMBOL_EXPIRATION_MODE, nesta prioridade:
+1) ORDER_TIME_GTC, se permitido;
+2) ORDER_TIME_DAY, se GTC não permitido e DAY disponível;
+3) ORDER_TIME_SPECIFIED, se disponível, com expiração no corte convertido para
+   o relógio do servidor;
+4) se não houver modo compatível, bloquear o envio e registrar o motivo.
+DAY ou GTC não substitui o cancelamento/encerramento por horário do Modelo D.
+Não há ramo específico para ORDER_TIME_SPECIFIED_DAY nesta implementação.
+
+9. BID/ASK, DISTÂNCIAS E MARGEM ANTES DA ENTRADA
+
+O EA consulta tick size, SYMBOL_POINT, volume mínimo/máximo/passo, modo e tipos
+de negociação, Stops Level, Freeze Level, Ask, Bid e margem.
+Exige suporte a LIMIT, SL e TP e permissão da direção de compra/venda.
+
+Distância mínima = SYMBOL_TRADE_STOPS_LEVEL * SYMBOL_POINT.
+BUY LIMIT: Ask - preço_da_entrada deve ser >= distância mínima.
+SELL LIMIT: preço_da_entrada - Bid deve ser >= distância mínima.
+As distâncias absolutas entrada-SL e entrada-TP também devem respeitar o mínimo.
+O volume precisa respeitar mínimo, máximo e passo, e a margem calculada deve
+caber na margem livre disponível.
+
+Se uma propriedade ou margem não puder ser conferida, não enviar nem ajustar
+silenciosamente o nível para fazê-lo caber. Uma rejeição também não autoriza
+converter a Limit em outro tipo de ordem ou afastar SL/TP.
+
+10. TENTATIVA, ACEITE E EXECUÇÃO NÃO SÃO A MESMA COISA
+
+Antes de cada ação, o EA consulta o inventário duas vezes, verifica estabilidade
+e concilia suas ordens, negócios e posições. A coleta precisa respeitar o
+limite de atualidade de3 segundos. Antes de cada envio repete as verificações.
+
+A intenção/tentativa é gravada no diário ANTES da chamada OrderSend, com leitura
+de conferência. O envio exige uma permissão de uso único dentro daquela chamada.
+Reiniciar o programa e reler PREPARE não recria essa permissão.
+
+OrderSend=true ou retcode de aceite NÃO comprovam fill, proteção aplicada,
+cancelamento concluído ou posição encerrada. O EA registra a resposta e consulta
+as ordens atuais, histórico, deals e posições para confirmar os efeitos.
+Magic sozinho não comprova propriedade: correlaciona símbolo, direção, volumes,
+preço, comentário/geração, ticket da origem e POSITION_IDENTIFIER dos negócios.
+Não manipula uma ordem de outro EA só porque se parece com a sua.
+
+Timeout, perda de conexão, retorno desconhecido ou retcode externo não resolvido
+mantêm estado incerto. Não reenviar cegamente nem concluir que não houve efeito
+só porque a ordem desapareceu da lista atual.
+
+Rejeições explícitas são classificadas. Para entradas, só os retcodes tratados
+como transitórios podem permitir nova tentativa após revalidar tudo. Rejeições
+classificadas como definitivas não entram em tentativa automática de entrada.
+A lista transitória atual é10004/10020/10021/10024/10018/10028/10029.
+Não generalizar que toda rejeição é transitória. Resposta incerta exige conciliação.
+
+11. PRIMEIRO TOQUE E PENDENTE ACEITA
+
+O toque é inclusivo e detecta cruzamento/salto pelo nível matemático no Last.
+Se ocorreu antes de a ordem existir com precedência comprovada, a oportunidade
+não pode ser recriada no próximo toque.
+
+A ordem precisa ter aceite comprovadamente anterior ao primeiro toque. Se o
+aceite e o toque têm o mesmo milissegundo, isso não demonstra precedência; o EA
+não trata essa igualdade como prova de que a ordem já estava na fila antes.
+Uma pendente ativa aceita no instante do toque ou depois dele entra na regra
+de cancelamento, conforme a evidência conciliada.
+
+Se a pendente já estava aceita antes do toque, o toque NÃO é sozinho motivo
+para cancelá-la: ela pode executar conforme a fila. A oportunidade fica consumida
+para impedir nova entrada independente, enquanto a origem aceita continua gerida.
+
+REGRA IMPORTANTE DO ALVO ANTES DA ENTRADA:
+Uma compra limitada pode estar esperando em 100, com alvo 110, enquanto o mercado
+está em 120. Passar por 110 na descida, antes de chegar a 100, NÃO é uma operação
+vencedora e NÃO manda cancelar a ordem só por estar além do TP.
+Para a trilha da pendente, a trajetória teórica de SL/TP só passa a valer depois
+de um toque de entrada ocorrido após o aceite. Se a entrada tocar sem preencher
+a ordem e depois o movimento atingir o limite de saída, a sobra pendente pode
+ser cancelada para impedir uma execução tardia daquela oportunidade encerrada.
+Isso é cancelamento de pendente; não se inventa posição ou lucro sem deal.
+
+12. QUANDO E COMO CANCELA PENDENTES
+
+Ação: TRADE_ACTION_REMOVE, com request.order=ticket da origem comprovada.
+Não é uma compra/venda a mercado. Não elimina posição já executada.
+O cancelamento é confirmado por consultas ao estado/histórico da ordem.
+
+Exemplos de motivos implementados:
+- corte de horário;
+- toque com aceite sem precedência demonstrada;
+- limite estratégico de saída comprovado na trilha pertinente após entrada;
+- saída obrigatória da posição associada, para impedir que saldo volte a executar;
+- deal de saída SL/TP comprovado, que permite cancelar o saldo da mesma origem.
+
+Não cancelar uma pendente só porque faltou histórico momentaneamente.
+Não cancelar por suposto TP antes do primeiro toque da entrada.
+Não cancelar/zerar indiscriminadamente ordens alheias ou de todos os níveis.
+
+Freeze Level é considerado no cancelamento:
+BUY LIMIT usa Ask - entrada; SELL LIMIT usa entrada - Bid.
+Com freeze>0, a distância deve ser estritamente maior que freeze*point.
+Se está congelada, conserva a intenção e aguarda/reavalia, sem mover preços
+nem considerar o cancelamento concluído. A corretora ainda pode rejeitar.
+
+Cancelamento e fill podem concorrer: se executar durante a solicitação, o EA
+precisa reconhecer a posição/residual real e geri-lo. Pedido de cancelamento
+não é prova de ausência de exposição.
+
+13. REENVIO TÉCNICO NÃO É REENTRADA
+
+Existe reenvio de uma pendente que foi comprovadamente CANCELADA, desde que:
+- seja a origem pertencente ao próprio EA;
+- o estado nativo seja ORDER_STATE_CANCELED; sumir da tela não basta;
+- não exista execução/deal, nem posição associada, nem execução parcial;
+- o saldo cancelado corresponda ao volume integral da ordem;
+- não tenha ocorrido primeiro toque, nem limite de saída que encerre o caso;
+- abertura, geometria, estratégia atual e espera individual continuem válidas;
+- dados, inventário, relógio e permissões estejam válidos, antes do corte;
+- tickets, preços, volumes, comentário e histórico da origem sejam conferidos.
+
+O EA preserva o registro antigo, grava a transição auditável de rearmamento e
+cria outra geração de pedido. O novo pedido volta a passar por todas as validações
+antes de envio. Não reutiliza o ticket antigo como se a ordem nunca tivesse existido.
+
+Não é autorizado reabrir uma operação após stop, alvo, fechamento ou qualquer
+execução parcial. Não rearmar oportunidade consumida por toque. Expiração,
+rejeição e resposta incerta não são automaticamente o mesmo caso de cancelamento
+nativo integral sem execução.
+
+Se uma ordem foi cancelada mas o preço tocou durante a ausência, não há reenvio.
+Reiniciar o EA ou trocar a Instância não deve ser usado para limpar esses fatos.
+Os reparos antigos21303/21304 do projeto são incidentes históricos específicos;
+não são uma autorização genérica que o novo EA deva copiar.
+
+14. EXECUÇÃO PARCIAL E SALDO PENDENTE
+
+Exemplo: ordem de10 contratos executou 6 e restam 4 na mesma ordem.
+Os 6 executados são exposição real que precisa ser protegida.
+Os 4 restantes continuam vinculados à mesma origem; não são uma nova entrada.
+O EA não envia outra ordem de 10 para completar e duplicar a exposição.
+
+Posições são acompanhadas por ticket e POSITION_IDENTIFIER; o volume de saída
+é o residual REAL confirmado, não o volume original presumido.
+Se houver saída por SL/TP ou saída obrigatória, o saldo da pendente também é
+marcado para cancelamento, evitando recomposição involuntária da posição.
+Não aguarda terminar a reconstrução Last para reconhecer um deal nativo de
+saída SL/TP já conciliado da própria origem.
+
+15. STOP LOSS, TAKE PROFIT E PROTEÇÃO
+
+A pendente já sai com SL/TP fixos normalizados. Depois da execução, a posição
+é consultada e os SL/TP efetivamente existentes no servidor são conferidos.
+Se faltam ou divergem, envia TRADE_ACTION_SLTP pelo ticket da posição, mantendo
+os preços congelados da estratégia. Não corrige pelo fill nem pela cotação atual.
+
+Agenda de proteção implementada:
+- primeira tentativa quando devida;
+- até6 tentativas iniciais concluídas, com intervalo mínimo de2 segundos entre
+  os inícios de tentativa;
+- depois, tentativas espaçadas no mínimo 10 segundos;
+- se passaram 180 segundos desde a conclusão da sexta tentativa e o SL fixo
+  ainda não está confirmado, marcar saída obrigatória a mercado;
+- se o SL correto está presente e só falta o TP, continuar tentando o TP sem
+  fechar apenas por esse prazo de ausência de proteção.
+
+Os intervalos são mínimos de agendamento, não promessa de execução naqueles
+instantes. Resposta incerta não é tentativa concluída para reiniciar livremente.
+Os marcos de proteção são preservados; reinício não concede novo prazo do zero.
+
+Dentro da zona de freeze, a pré-checagem registra o problema de SL/TP, mas NÃO
+suprime silenciosamente a tentativa de proteção nem muda os preços. Envia os
+mesmos preços, observa o retcode e conserva a agenda.
+
+O SL/TP nativo do servidor e a verificação estratégica pelo EA são mecanismos
+complementares. Na trilha da posição, a estratégia observa Last contra os preços
+matemáticos. Na corretora, o SL/TP é o normalizado enviado, e seu acionamento/
+execução segue as regras do servidor. Essas evidências podem não coincidir no
+mesmo negócio, especialmente por grade, fila, gap e slippage.
+Se o limite estratégico posterior à entrada for comprovado e ainda houver
+residual, o EA pode solicitar seu fechamento a mercado. Mesmo milissegundo de
+fill e limite não é tratado como prova automática de evento posterior ao fill.
+
+16. ENCERRAMENTO POR HORÁRIO E OUTRAS SAÍDAS A MERCADO
+
+Corte regular do Modelo D:18h, no horário de sessão B3 validado.
+Há suporte a tabela revisada de sessão por data/contrato, que pode estabelecer
+outro corte. Não presumir18h sem conferir a sessão aplicável no novo EA.
+
+No corte:
+- bloquear definitivamente novas entradas daquele pregão;
+- marcar pendentes próprias para cancelamento;
+- marcar posições próprias para fechamento;
+- gravar as intenções mesmo se o mercado ficar sem novo tick;
+- com conexão, permissões e conciliação válidas, tentar as ações devidas;
+- confirmar cancelamentos e volume residual no servidor.
+
+O agendamento vem do timer; não depende de fechar candle ou esperar toque.
+Não é possível enviar uma ordem sem conexão. As intenções persistem para
+retomada; isso não garante zeragem exatamente às18h nem preço de saída fixo.
+SL/TP já confirmados no servidor podem permanecer ativos mesmo com o terminal
+sem conexão; a execução depende do servidor/mercado.
+
+Montagem do fechamento:
+action   = TRADE_ACTION_DEAL
+position = ticket exato da posição pertencente ao EA
+volume   = residual real confirmado
+symbol   = contrato original da posição
+
+Para FECHAR COMPRA: ORDER_TYPE_SELL, request.price=Bid do contrato.
+Para FECHAR VENDA: ORDER_TYPE_BUY, request.price=Ask do contrato.
+Não é nova entrada direcional: request.position vincula a saída à posição Hedge.
+Não usar Last como preço da solicitação de fechamento. Bid/Ask são referências;
+o deal devolvido pela corretora comprova o preço efetivamente executado.
+
+Preenchimento do fechamento:
+1) FOK, se SYMBOL_FILLING_MODE permitir;
+2) caso contrário IOC, se permitir;
+3) caso contrário conserva RETURN nos modos compatíveis;
+4) se o símbolo for de execução MARKET e não permitir FOK/IOC, bloqueia essa
+   montagem, pois RETURN não é compatível nesse caso.
+Uma execução parcial exige conciliar e tratar o residual remanescente.
+
+Não há política personalizada de desvio/slippage neste montador:
+MqlTradeRequest é zerado e deviation não é configurado explicitamente.
+Não prometer ausência de slippage ou garantia de preço com base nesse campo.
+Freeze não é usado para suprimir previamente o fechamento emergencial a mercado;
+o servidor pode rejeitar e isso precisa ser conciliado.
+
+17. PRIORIDADE E LIMITAÇÃO DAS AÇÕES
+
+A cada despacho, a prioridade entre intenções devidas é:
+1) fechar posições;
+2) cancelar pendentes;
+3) aplicar/conferir proteções faltantes;
+4) enviar entradas novas.
+
+Portanto, embora o corte determine cancelamento E fechamento, o código não
+impõe que todos os cancelamentos tenham de ser confirmados antes da primeira
+solicitação de fechamento. Trata a corrida entre saldo e posição por conciliação.
+Cada origem/ação é considerada no máximo uma vez por despacho do timer, com
+revalidação antes de enviar. Não há loop de reenvio apertado até obter sucesso.
+Rejeições de cancelamento/saída podem voltar a ser tratadas após conciliação;
+respostas incertas não autorizam duplicar pedidos por conta própria.
+
+18. REINÍCIO, PERSISTÊNCIA E ROLAGEM
+
+O estado é separado por conta, servidor e Instância. Existe lock exclusivo e
+diário append-only em Common/Files, com verificações de integridade e releitura.
+Registra origens, tentativas, respostas, negócios, consumos, posições e prazos.
+Após reinício, relê o diário, reconstrói trilhas e concilia com o servidor antes
+de liberar ações. Não inicia o pregão do zero só porque o programa reiniciou.
+Uma falha de escrita ou identidade bloqueia transporte e exige diagnóstico.
+
+Não apagar Common/Files, recriar diário ou trocar Instância para contornar
+consumo, conflito ou pedido incerto. A desinicialização normal não contém uma
+rotina de cancelar/zerar tudo: fecha timer/arquivos/lock e limpa seus objetos.
+Remover o EA NÃO é um comando para zerar a conta. Sem ele, sua gestão local
+não roda; restam as ordens/proteções que já estiverem no servidor.
+
+O arquivamento interno de pregões encerrados libera capacidade de trabalho,
+mas preserva os registros antigos no diário. Só ocorre com evidências de sessão
+terminal e sem exposição ou pedido incerto que impeça o arquivamento.
+
+IDs 0..4 antigos permanecem preservados. S23 tem ID 5 próprio. Não fazer downgrade
+para 2.13.05 após gravar estados novos, pois a versão antiga não conhece ID5.
+Datas operacionais seguem o calendário 2026 do código; WING27 foi cadastrado
+para a rolagem no fim de 2026, exigindo vencimento nativo correspondente. Isso
+não equivale a um calendário 2027 completo ou liberação automática de 2027.
+
+19. O QUE REAPROVEITAR E O QUE ADAPTAR NO NOVO EA
+
+Reaproveitar como arquitetura, depois de revisar/testar no projeto novo:
+- separar Last, Bid/Ask e preços estratégicos;
+- separar intenção, tentativa, aceite, execução e confirmação;
+- identificar origem por mais provas que Magic isolado;
+- preservar diário, pedidos incertos, consumos e prazos após reinício;
+- gerir parcial e cancelar o saldo quando a oportunidade termina;
+- permitir reenvio técnico só com cancelamento integral comprovado sem toque/fill;
+- fechar pelo ticket e residual real; validar preenchimento/validade/propriedades;
+- bloquear novas entradas na falta de dados sem inventar fatos históricos;
+- priorizar gestão da exposição e corte sobre novas entradas.
+
+Adaptar explicitamente ao novo EA:
+- estratégia, níveis, filtros de abertura, esperas, SL/TP e horários aprovados;
+- grade e unidade de preço de WIN e WDO, volumes e valor monetário por ativo;
+- descrição real dos contínuos WIN$N/WDO$N na XP e contratos negociáveis;
+- calendário, vencimentos, sessão, fuso e dados necessários de cada contrato;
+- limites de capacidade, frequência das consultas e resposta do servidor;
+- Magic, nomes, arquivos e lock próprios para coexistir com este EA.
+
+Não copiar para o novo projeto a dependência de Ajuste B3 ou níveis do Modelo D
+se suas novas regras não os exigirem. Não reaproveitar literalmente os arquivos
+operacionais do Modelo D nem seus reparos de incidentes específicos.
+O mecanismo atual é DEMO-only e recusa o Tester como modo operacional dessa
+entrega; isso também não define automaticamente como será o novo projeto.
+
+20. ESTADO REAL DA VALIDAÇÃO ATÉ ESTE DOCUMENTO
+
+Implementação local:88 verificações da versão 2.14.00 passaram com APIs simuladas,
+AddressSanitizer e UBSan.240 verificações da base 2.13.05 passaram separadamente.
+Esses números não equivalem a testes de execução no servidor da XP.
+
+O usuário apresentou compilação nativa no MetaEditor:
+0 errors, 0 warnings, 8200 ms elapsed, cpu='AVX2 + FMA3'.
+Apresentou também inicialização na XP DEMO em 06/12/2026:
+START;v=2.14.00_DEMO;TRANSPORTE_DEMO_HABILITADO;
+DIARIO_REABERTO_VALIDADO;revision=277;
+ESTRATEGIA21400 com os quatro níveis;ALL_CHAINS_RECONCILED;unresolved=0.
+Naquele momento havia bloqueio FRESH_BROKER_TIME_REQUIRED_AFTER_RESTART,
+compatível com necessidade de horário recente do servidor após reinício.
+
+Não foram apresentados aqui logs posteriores que comprovem os quatro níveis
+operando no pregão de 07/12 ou 08/12. Não afirmar que todos os caminhos de envio,
+parciais, freeze, reenvio, rolagem intradiária ou encerramento já foram homologados
+nativamente só porque a compilação e a inicialização passaram.
+Este documento descreve o que o código faz; a adaptação precisa testar isso no
+ambiente real da conta DEMO do novo EA.
+
+21. MAPA DOS FONTES PARA O OUTRO CHAT
+
+Pasta-base:entregas/v2_14_00_demo/MQL5/Experts/ModeloD_Demo/.
+EA_ModeloD_Demo.mq5:EntryProperties,BuildFrame,OperationalCycle,
+MDDemoOwnedRequest213,OnTimer,OnTradeTransaction,OnDeinit.
+ModeloD_Core.mqh:preços,grade,toques,abertura,espera e níveis ativos.
+ModeloD_Contract.mqh e ModeloD_DailyTerminal.mqh:identificação e coleta diária.
+ModeloD_OpeningTicks.mqh:confirmação da abertura por negócios.
+ModeloD_CurrentCoverage.mqh e ModeloD_Stream*.mqh:histórico e cauda atual.
+ModeloD_FonteDemo213.mqh:adaptador de ticks e chamada nativa OrderSend.
+ModeloD_RuntimeDemo213.mqh:permissões e identidade DEMO.
+ModeloD_Operational.mqh:estados,intenções,respostas,conciliação e decisões.
+ModeloD_OperationalTerminal.mqh:relógio,inventário e trilhas de limites.
+ModeloD_TransporteDemo213.mqh:montagem,expiração,preenchimento,prioridade e envio.
+ModeloD_Freeze21305.mqh:freeze em cancelamento e proteção.
+ModeloD_Protection.mqh:agendamento de tentativas de proteção.
+ModeloD_Retomada21305.mqh e ModeloD_OperationalCodec.mqh:reenvio e arquivamento.
+ModeloD_OperationalFile.mqh:gravação,recuperação e confirmação do diário.
+ModeloD_BrokerBoundary21305.mqh:saída SL/TP nativa e saldo da pendente.
+ModeloD_Relatorio21305.mqh:relatórios por nível e preços executados.
+
+ATENÇÃO AO LER CÓDIGO ANTIGO:
+Existem helpers legados no pacote, como MDCommandBuild613, que ainda representam
+etapas antigas de 5 níveis. O despacho nativo atual usa MDDemoRequest213 e
+MDDemoDispatch213 com o estado operacional integrado. Não deduzir o comportamento
+ativo apenas por um comentário antigo ou uma função legada que não participa
+desse caminho. Os sufixos213/21305 dos módulos não alteram a versão da entrega.
